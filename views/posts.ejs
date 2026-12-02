@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <%- include('./partials/head.ejs') %>
+  <body class="bg-light">
+    <%- include('./partials/nav.ejs') %>
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Список постів (<%= posts.length %>)</h2>
+        <a href="/add-post" class="btn btn-success">+ Новий пост</a>
+      </div>
+
+      <% if (posts.length === 0) { %>
+        <div class="alert alert-info">Постів поки немає. Створіть перший!</div>
+      <% } else { %>
+        <div class="row g-4">
+          <% posts.forEach((post) => { %>
+            <div class="col-md-6">
+              <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title fw-bold"><%= post.title %></h5>
+                  <h6 class="card-subtitle mb-3 text-muted">
+                    Автор: <%= post.author %> • <%= post.createdAt %>
+                  </h6>
+                  <p class="card-text"><%= post.description %></p>
+                </div>
+                <div class="card-footer bg-white border-top-0 d-flex gap-2 pb-3">
+                  <a href="/edit-post/<%= post.id %>" class="btn btn-sm btn-warning">
+                    Редагувати
+                  </a>
+                  <form action="/posts/<%= post.id %>?_method=DELETE" method="POST">
+                    <button type="submit" class="btn btn-sm btn-danger">
+                      Видалити
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <%- include('./partials/head.ejs') %>
+  <body class="bg-light">
+    <%- include('./partials/nav.ejs') %>
+    <div class="container" style="max-width: 600px;">
+      <div class="card shadow-sm p-4">
+        <h2 class="mb-4">Створити новий пост</h2>
+        <form action="/add-post" method="POST">
+          <div class="mb-3">
+            <label class="form-label">Заголовок (Post title)</label>
+            <input type="text" name="title" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Автор (Author)</label>
+            <input type="text" name="author" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Опис (Description)</label>
+            <textarea name="description" rows="4" class="form-control" required></textarea>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Опублікувати</button>
+            <a href="/posts" class="btn btn-secondary">Скасувати</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

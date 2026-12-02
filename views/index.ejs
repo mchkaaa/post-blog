@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <%- include('./partials/head.ejs') %>
+  <body class="bg-light">
+    <%- include('./partials/nav.ejs') %>
+    <div class="container text-center py-5">
+      <div class="p-5 bg-white rounded shadow-sm">
+        <h1 class="display-5 fw-bold mb-3">Ласкаво просимо до Post Blog</h1>
+        <p class="lead text-muted mb-4">
+          Вебзастосунок на Node.js, Express.js та EJS з архітектурою MVC для створення, редагування та видалення публікацій.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="/posts" class="btn btn-primary btn-lg">Переглянути пости</a>
+          <a href="/add-post" class="btn btn-outline-secondary btn-lg">Створити пост</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
